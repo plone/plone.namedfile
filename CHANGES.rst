@@ -8,6 +8,24 @@ Changelog
 
 .. towncrier release notes start
 
+8.2.0 (2026-12-14)
+------------------
+
+New features:
+
+
+- In ``image_scales``, keep the smallest scale that is wider than the original: it gets the size of the original, but is encoded as the other scales.
+  A ``srcset`` can use it instead of the original, which is often a much larger file.
+  @jladage
+
+
+Internal:
+
+
+- Update configuration files.
+  [plone devs]
+
+
 8.1.2 (2026-11-03)
 ------------------
 
