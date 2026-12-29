@@ -533,6 +533,33 @@ class ImageScalingTests(unittest.TestCase):
         spec=True,
     )
     @patch.object(plone.namedfile.picture, "uuidToObject", spec=True)
+    def testPictureCaptionWithMultipleClasses(self, mock_uuid_to_object):
+        ImageScaling._sizes = patch_Img2PictureTag_allowed_scales()
+        mock_uuid_to_object.return_value = self.item
+        for classes, captioned in (
+            ("fluid captioned", True),
+            ("fluid uncaptioned", False),
+        ):
+            with self.subTest(classes=classes):
+                tag = self.scaling.picture(
+                    "image", picture_variant="medium", css_class=classes
+                )
+                self.assertIn(f'class="{classes}"', tag)
+                self.assertEqual('<picture class="captioned">' in tag, captioned)
+
+    @patch.object(
+        plone.namedfile.scaling,
+        "get_picture_variants",
+        new=patch_Img2PictureTag_picture_variants,
+        spec=True,
+    )
+    @patch.object(
+        plone.namedfile.picture,
+        "get_allowed_scales",
+        new=patch_Img2PictureTag_allowed_scales,
+        spec=True,
+    )
+    @patch.object(plone.namedfile.picture, "uuidToObject", spec=True)
     def testGetPictureTagByName(self, mock_uuid_to_object):
         ImageScaling._sizes = patch_Img2PictureTag_allowed_scales()
         mock_uuid_to_object.return_value = self.item
