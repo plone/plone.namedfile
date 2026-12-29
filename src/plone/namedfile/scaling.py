@@ -770,9 +770,8 @@ class ImageScaling(BrowserView):
         if scale is None:
             return None
         attributes = {}
-        attributes["class"] = css_class and [css_class] or []
-        if not attributes["class"]:
-            del attributes["class"]
+        if css_class:
+            attributes["class"] = css_class.split()
         attributes["src"] = scale.url
         attributes["width"] = scale.width
         attributes["height"] = scale.height
